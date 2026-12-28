@@ -1,0 +1,28 @@
+name: Quodlang diff
+description: Says in a pull request which results a change of a rule moves, for which inputs, and proves that the code keeps its contracts.
+author: Quodlang
+branding: { icon: check-circle, color: green }
+inputs:
+  token:
+    description: The token that writes the comment. It needs `pull-requests: write`.
+    default: ${{ github.token }}
+  working-directory:
+    description: The folder of the Quod programs, when it is not the root of the repository.
+    default: "."
+  compare-with:
+    description: Another version to compare with, a branch, a tag or a commit. By default, what the pull request is merged into.
+    default: ""
+  version:
+    description: The version of quod.
+    default: "1.11.0"
+  quod-path:
+    description: The full path of a quod that is already on the machine, instead of a download. z3 is beside it.
+    default: ""
+outputs:
+  changed:
+    description: The number of functions whose results change.
+  errors:
+    description: The number of errors, such as a contract that the code does not keep.
+runs:
+  using: node24
+  main: index.js
