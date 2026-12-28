@@ -19,6 +19,7 @@ after, says which results change and for which inputs, and checks that the code 
 > The code keeps its contracts (proved, 1 program).
 
 The better discount takes an order of 55 under the limit of free shipping. No line of the diff says so.
+See it on [a real pull request](https://github.com/quod-lang/quod-diff-demo/pull/1).
 
 ## Use it
 
