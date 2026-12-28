@@ -7,6 +7,9 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+// on GitHub, said on the page of the run too: its log is only for those who signed in
+process.on("uncaughtException", e => { console.log((process.env.GITHUB_ACTIONS ? "::error::" : "") + String(e.stack).slice(0, 3000).replace(/%/g, "%25").replace(/\r?\n/g, "%0A")); process.exit(1); });
+
 const here = dirname(fileURLToPath(import.meta.url)), top = mkdtempSync(join(tmpdir(), "qa-")), out = process.argv[3];
 const quod = process.argv[2] ? resolve(process.argv[2]) : ""; // without one, the action downloads it
 const comments = [];

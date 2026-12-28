@@ -225,7 +225,7 @@ async function main() {
   const locks = git("diff", "--name-only", "-z", "--relative", from.sha, "--", ":(glob)**/contracts.lock").split("\0").filter(Boolean);
 
   // paths from the root of the repository, for the links and the lines of the files
-  const rooted = f => path.relative(fs.realpathSync(top), path.join(fs.realpathSync(path.dirname(path.resolve(f))), path.basename(f))).split(path.sep).join("/");
+  const rooted = f => path.relative(fs.realpathSync.native(top), path.join(fs.realpathSync.native(path.dirname(path.resolve(f))), path.basename(f))).split(path.sep).join("/");
   const head = event.pull_request ? event.pull_request.head : null;
   const link = (f, line) => {
     const p = rooted(f), name = plain(p) + (line ? `, line ${line}` : "");
