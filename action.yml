@@ -4,7 +4,7 @@ author: Quodlang
 branding: { icon: check-circle, color: green }
 inputs:
   token:
-    description: The token that writes the comment. It needs `pull-requests: write`.
+    description: "The token that writes the comment. It needs `pull-requests: write`."
     default: ${{ github.token }}
   working-directory:
     description: The folder of the Quod programs, when it is not the root of the repository.
