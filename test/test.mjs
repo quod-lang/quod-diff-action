@@ -89,7 +89,7 @@ async function pr(name, changes, { inputs = {}, event = "pull_request" } = {}) {
   writeFileSync(f("event"), JSON.stringify({ pull_request: { number: 7, base: { ref: "main", sha: old }, head: { sha: head, repo: { full_name: "shop/rules" } } } }));
   writeFileSync(f("summary"), ""); writeFileSync(f("output"), "");
   const env = { ...process.env, GITHUB_EVENT_NAME: event, GITHUB_EVENT_PATH: f("event"), GITHUB_WORKSPACE: work, GITHUB_STEP_SUMMARY: f("summary"), GITHUB_OUTPUT: f("output"),
-    GITHUB_REPOSITORY: "shop/rules", GITHUB_SERVER_URL: "https://github.com", GITHUB_API_URL: `http://127.0.0.1:${server.address().port}`, INPUT_TOKEN: "t", INPUT_VERSION: "1.11.0", "INPUT_QUOD-PATH": quod };
+    GITHUB_REPOSITORY: "shop/rules", GITHUB_SERVER_URL: "https://github.com", GITHUB_API_URL: `http://127.0.0.1:${server.address().port}`, INPUT_TOKEN: "t", INPUT_VERSION: "1.12.0", "INPUT_QUOD-PATH": quod };
   for (const [k, v] of Object.entries(inputs)) env["INPUT_" + k.toUpperCase()] = v;
   const p = spawn(process.execPath, [join(here, "../index.js")], { env, cwd: work });
   let log = "";
@@ -105,7 +105,7 @@ assert.equal(r.status, 0, r.log); assert.equal(comments.length, 0);
 
 r = await pr("changes", { "rules/price.quod": PRICE.replace("Partner => 10", "Partner => 15"), "rules/refund.quod": REFUND.replaceAll("days <= 30", "days < 30") });
 assert.equal(r.status, 0, r.log); assert.equal(comments.length, 1);
-for (const t of ["### Quodlang: the results of 2 functions change", "the result changes **only when client is Partner** (proved)", "| Partner | 55 | 50 | **53** | +3 |", "| 100 | 30 | 50 | **0** | −50 |",
+for (const t of ["### Quodlang: the results of 2 functions change", "the result changes **only when client is Partner** (proved)", "This comes from discount: price itself is as before.", "| Partner | 55 | 50 | **53** | +3 |", "| 100 | 30 | 50 | **0** | −50 |",
   "1 other function: nothing changes.", "The code keeps its contracts (proved, 2 programs).", "a definition in <code>rules/price.quod</code>", "/shop/rules/blob/"]) assert(r.last.includes(t), t + "\n" + r.last);
 assert(!r.last.includes("other.txt") && r.output.includes("changed=2"));
 
@@ -113,6 +113,10 @@ r = await pr("broken", { "rules/refund.quod": REFUND.replace("ensures result == 
 assert.equal(r.status, 1); assert.equal(comments.length, 1); // the same comment, written again
 assert(r.last.includes("### Quodlang: the code breaks a contract") && r.last.includes("does not keep its contract when **paid = 1, days = 14**"), r.last);
 assert(/::error file=rules\/refund\.quod,line=5,.*title=Quodlang::refund: cannot prove/.test(r.log), r.log);
+
+// how the program reaches the values that break it
+r = await pr("story", { "rules/card.quod": readFileSync(join(here, "card.quod"), "utf8") });
+assert.equal(r.status, 1); assert(/It can happen:<br><code>new&#95;card\(\)<\/code>.*<br>1\. <code>look\(.*<br>4\. <code>pay\(/.test(r.last), r.last);
 
 r = await pr("rewritten", { "rules/refund.quod": REFUND.replace("{\n  if days <= 14 { 0 } else { 3 }", "{\n  let late = days > 14;\n  if late { 3 } else { 0 }") });
 assert.equal(r.status, 0, r.log); assert(r.last.includes("### Quodlang: no result changes"), r.last);

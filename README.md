@@ -50,6 +50,9 @@ Nothing else to install: the action downloads Quod, with its solver, Z3. No Quod
 - **The table** gives examples, looked for around the limits of the two versions. When results go both ways, it shows one of each. It is not
   the list of all that changes.
 - **Not decided**: the solver found no input and proved nothing. A person has to look.
+- **This comes from**: the function itself is as before, and a definition that it uses was rewritten. When several were, all those that can be the
+  cause are named.
+- **It can happen**: a contract is broken, and these calls of the program lead there, one on each line.
 
 The contracts are compared, and the check says whether the code keeps them.
 
@@ -78,7 +81,7 @@ rule, so that the right person approves it.
 | :-- | :-- | :-- |
 | `working-directory` | `.` | The folder of the Quod programs |
 | `compare-with` | | Another version to compare with; give `fetch-depth: 0` to `actions/checkout` then |
-| `version` | `1.11.0` | The version of Quod |
+| `version` | `1.12.0` | The version of Quod |
 | `quod-path` | | A `quod` already on the machine, instead of the download |
 | `token` | `github.token` | The token that writes the comment |
 

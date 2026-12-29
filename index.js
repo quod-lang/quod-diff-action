@@ -8,9 +8,9 @@ const path = require("node:path");
 
 // The archives of the release that this version of the action was tried with.
 const SHA256 = {
-  "quod-1.11.0-linux-x64.tar.gz": "7bdc8b0720a67076e84b06aafcff6b9b1b8ce7a23950cabefc45e5723b270a39",
-  "quod-1.11.0-osx-arm64.tar.gz": "cd0966de10ef6b9a1000403e7d7569c4f37ec0f18fbd14f578e92bd750c3b127",
-  "quod-1.11.0-win-x64.zip": "5e04987ac9f3199c23e7c1d41cf76e6e613e88ceb80de7f15a1a7eb4c7d835bb",
+  "quod-1.12.0-linux-x64.tar.gz": "adda6e5a9089c1cdaa893db06f296dfb61b66d7dfde6c950a681d0a1bbe4fd05",
+  "quod-1.12.0-osx-arm64.tar.gz": "720ee76bcfe49a53f25efd1d3f3550e2edd4aaef800766604b1be6b36cdb54d1",
+  "quod-1.12.0-win-x64.zip": "8bbf78a0ca7b7a8a48639f4b244b9ec16af45171379d67f9d304b7b0f147b620",
 };
 const HELP = "https://github.com/quod-lang/quod-diff-action#what-the-comment-says";
 
@@ -29,7 +29,7 @@ const attempt = f => { try { return f(); } catch { return null; } };
 async function quodProgram() {
   if (input("quod-path")) return input("quod-path");
   const version = input("version");
-  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`the version of quod is written like 1.11.0, not ${version}`);
+  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`the version of quod is written like 1.12.0, not ${version}`);
   const system = { "linux-x64": "linux-x64.tar.gz", "darwin-arm64": "osx-arm64.tar.gz", "win32-x64": "win-x64.zip" }[`${process.platform}-${process.arch}`];
   if (!system) throw new Error(`there is no quod for ${process.platform} ${process.arch}: use ubuntu-latest`);
   const name = `quod-${version}-${system}`, folder = fs.mkdtempSync(path.join(env.RUNNER_TEMP || require("node:os").tmpdir(), "quod-"));
@@ -143,10 +143,14 @@ function title(errors, moved) {
   return count(errors.length, "error");
 }
 
+// How the program can reach the values that break it, one call on each line, when quod found it.
+const story = d => Array.isArray(d.story) && d.story.length > 1
+  ? ". It can happen:" + d.story.map((s, i) => `<br>${i ? i + ". " : ""}${code(s.call)} ${plain(s.change || s.state || "")}`).join("") : "";
+
 function complaint(d, link) {
   const at = link(d.file, d.line), fn = d.fn ? code(d.fn) + " in " : "";
   if (isSeal(d)) return `- ${fn}${at}: ${plain(d.message.split(/[:.] /)[0])}. ${plain("The contract that a person sealed is no longer the one of the program.")}`;
-  if (d.kind === "proof" && d.status === "refuted" && d.counterexample && Object.keys(d.counterexample).length > 0) return `- ${fn}${at} does not keep its contract when **${plain(values(d.counterexample))}**`;
+  if (d.kind === "proof" && d.status === "refuted" && d.counterexample && Object.keys(d.counterexample).length > 0) return `- ${fn}${at} does not keep its contract when **${plain(values(d.counterexample))}**${story(d)}`;
   let more = "";
   if (d.witness) {
     const { result_a: a, result_b: b, ...args } = d.witness;
