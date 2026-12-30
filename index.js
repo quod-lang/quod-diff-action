@@ -8,9 +8,9 @@ const path = require("node:path");
 
 // The archives of the release that this version of the action was tried with.
 const SHA256 = {
-  "quod-1.12.0-linux-x64.tar.gz": "adda6e5a9089c1cdaa893db06f296dfb61b66d7dfde6c950a681d0a1bbe4fd05",
-  "quod-1.12.0-osx-arm64.tar.gz": "720ee76bcfe49a53f25efd1d3f3550e2edd4aaef800766604b1be6b36cdb54d1",
-  "quod-1.12.0-win-x64.zip": "8bbf78a0ca7b7a8a48639f4b244b9ec16af45171379d67f9d304b7b0f147b620",
+  "quod-1.13.0-linux-x64.tar.gz": "e9e19b18336c449a0d0050e3a1709424f36c8a0d505582510b6981abecbef39f",
+  "quod-1.13.0-osx-arm64.tar.gz": "9a033ee8161ac7482e686e7e81bebfbd5655898bad61956c70ffdaaf3446bdc6",
+  "quod-1.13.0-win-x64.zip": "f6508e419b247ba75bcc74425e63423822cad1a5fe611eee34c647692f4dbf56",
 };
 const HELP = "https://github.com/quod-lang/quod-diff-action#what-the-comment-says";
 

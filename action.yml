@@ -14,7 +14,7 @@ inputs:
     default: ""
   version:
     description: The version of quod.
-    default: "1.12.0"
+    default: "1.13.0"
   quod-path:
     description: The full path of a quod that is already on the machine, instead of a download. z3 is beside it.
     default: ""

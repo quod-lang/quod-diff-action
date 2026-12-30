@@ -108,7 +108,7 @@ rule, so that the right person approves it.
 | :-- | :-- | :-- |
 | `working-directory` | `.` | The folder of the Quod programs |
 | `compare-with` | | Another version to compare with; give `fetch-depth: 0` to `actions/checkout` then |
-| `version` | `1.12.0` | The version of Quod |
+| `version` | `1.13.0` | The version of Quod |
 | `quod-path` | | A `quod` already on the machine, instead of the download |
 | `token` | `github.token` | The token that writes the comment |
 
