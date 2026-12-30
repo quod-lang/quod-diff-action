@@ -18,8 +18,36 @@ after, says which results change and for which inputs, and checks that the code 
 >
 > The code keeps its contracts (proved, 1 program).
 
-The better discount takes an order of 55 under the limit of free shipping. No line of the diff says so.
+The pull request gives partners 15 percent off instead of 10. The better discount also takes an order of 55 under the limit of free
+shipping, so that customer pays more. No line of the diff says so.
 See it on [a real pull request](https://github.com/quod-lang/quod-diff-demo/pull/1).
+
+## Is it for you?
+
+The action reads rules written in Quodlang, and only those: it says nothing of a change in Python, TypeScript or C#. It is made for the few
+functions where a wrong result costs money or gives a right to the wrong person: a price, a discount, a refund, a quota, who may see what.
+You write such a rule in a small file, and Quodlang builds it to Python, C# or Rust for the rest of your program. This is the one of the
+example, without its contract:
+
+```rust
+enum Client { Standard, Loyal, Partner }
+
+// in percent
+fn discount(client: Client) -> int {
+  match client { Standard => 0, Loyal => 5, Partner => 10 }
+}
+
+fn left(client: Client, amount: int) -> int {
+  amount - amount * discount(client) / 100
+}
+
+fn shipping(left: int) -> int {
+  if left >= 50 { 0 } else { 6 }
+}
+```
+
+No rule yet? [Your first one](https://github.com/quod-lang/quodlang/blob/main/docs/first-rule.md) takes ten minutes, and
+[this page](https://quod-lang.github.io/quodlang/diff/) shows the same comparison in the browser, with nothing to install.
 
 ## Use it
 
@@ -39,9 +67,8 @@ jobs:
       - uses: quod-lang/quod-diff-action@v1
 ```
 
-Nothing else to install: the action downloads Quod, with its solver, Z3. No Quod program yet?
-[Your first rule](https://github.com/quod-lang/quodlang/blob/main/docs/first-rule.md) takes ten minutes, and
-[this page](https://quod-lang.github.io/quodlang/diff/) shows the same comparison in the browser.
+Nothing else to install: the action downloads Quod, the compiler of Quodlang, with its solver, Z3. It needs no account and no key, and your
+code stays on the machine that GitHub runs the job on.
 
 ## What the comment says
 

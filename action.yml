@@ -1,5 +1,5 @@
 name: Quodlang diff
-description: Says in a pull request which results a change of a rule moves, for which inputs, and proves that the code keeps its contracts.
+description: Says under a pull request which results a change of a rule moves, and for which inputs, with a proof.
 author: Quodlang
 branding: { icon: check-circle, color: green }
 inputs:
